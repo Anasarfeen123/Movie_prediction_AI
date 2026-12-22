@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull Quote: is that film review good or bad?</title>
+<meta name="description" content="Paste a film review. Pull Quote works out if it's good or bad, shows the words that decided it, and prints them on a poster.">
+<meta property="og:title" content="Pull Quote"><meta property="og:description" content="Turn a film review into the poster it deserves.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body data-side="none">
+<header><h1>Pull Quote</h1><p>Paste a film review. It works out whether the review is good or bad, then puts the words that decided it on a poster.</p></header>
+<main>
+  <section class="write" aria-label="Your review">
+    <label for="film">Film <span>(optional)</span></label><input id="film" maxlength="60" autocomplete="off">
+    <label for="review">Review</label><textarea id="review" rows="7" maxlength="6000" spellcheck="true"></textarea>
+    <div class="try"><span>Try one:</span><div id="samples"></div><button type="button" id="clear">Clear</button></div>
+  </section>
+  <section class="lobby" aria-label="Poster"><div class="case"><canvas id="poster" width="1000" height="1500" role="img" aria-label="Poster"></canvas></div><button type="button" id="save" disabled>Save poster</button></section>
+  <section class="result">
+    <div aria-live="polite"><h2 id="verdict">Loading</h2><p id="why"></p></div>
+    <div id="markedpart" hidden><h3>What it noticed</h3><p id="marked"></p><p class="key"><mark class="up">pulled towards good</mark> <mark class="down">pulled towards bad</mark> Darker means stronger.</p></div>
+  </section>
+</main>
+<footer>
+  <h2>How far to trust it</h2>
+  <p id="tested"></p>
+  <p>It counts words and pairs of words. It doesn't understand them, so sarcasm, “I can't recommend this enough” and anything that isn't English will fool it.</p>
+  <p>Your review is read on this device and never sent anywhere. Made by Anas Arfeen, who has the <a href="https://github.com/Anasarfeen123/Movie_prediction_AI">code on GitHub</a>.</p>
+</footer>
+</body></html>

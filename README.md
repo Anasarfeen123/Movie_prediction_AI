@@ -1,43 +1,58 @@
-# Movie Review Sentiment
+# Pull Quote
 
-Reads a movie review and predicts whether it's positive or negative. It's right about **88.7%** of the time on reviews it hasn't seen.
+Paste a film review. Pull Quote works out whether it's good or bad, shows the words that decided it, and prints them on a poster.
 
-I built it to learn the basics of text classification, so it's one short, commented notebook: [`main.ipynb`](main.ipynb).
+**Try it: https://anasarfeen123.github.io/Movie_prediction_AI/**
+
+![A review of a film on the left, and a yellow poster made from its strongest words on the right](docs/screenshot.png)
+
+## What it does
+
+- **Reads as you type.** Nothing you write leaves your device.
+- **Shows its reasons.** Each word is shaded by how hard it pulled the answer towards good or bad.
+- **Makes a poster** from the writer's own words, which you can save as an image.
+- **Says when it can't tell.**
+
+## How good is it?
+
+I tested it once, on reviews it had never seen:
+
+| Test | Right |
+|---|---|
+| 9,797 full reviews | 91.2% |
+| The 89% of those where it was sure | 95.1% |
+| The last sentence of each review, alone | 76.2% |
+| 30 short, tricky lines I wrote | 21 of 30 |
+
+It counts words and pairs of words, so it knows "not good" from "good". It doesn't understand them. It misses "Not a single dull moment", "This isn't bad" and most sarcasm, and it only knows English.
 
 ## How it works
 
-1. **Load** the IMDb review dataset with pandas.
-2. **Turn words into numbers** by counting how often each word appears, ignoring common English words such as "the".
-3. **Split** the data: 70% to learn from and 30% to test on.
-4. **Train** a logistic regression model, which learns how strongly each word points to a good or bad review.
-5. **Check it** with an accuracy score and a confusion matrix.
+1. `tools/train.py` reads the IMDb reviews, drops 422 repeats, and sets a fifth aside for testing.
+2. It learns a weight for each word and pair with logistic regression. The first and last sentences of each review count as extra, lighter examples, which helps with short reviews.
+3. It keeps the 20,000 that matter most and saves them in `site/model.json` (143 KB zipped).
+4. `site/reader.js` does the same sums in the browser. A test checks that both give the same answers.
 
-The notebook also charts the balance of positive and negative reviews and the 20 most common words.
+## Where it started
 
-## Try your own review
-
-Run the notebook, then call:
-
-```python
-predict_review("This movie was absolutely fantastic, I loved every moment!")
-# Positive 😊
-```
-
-## Where it goes wrong
-
-The model counts words without understanding their order, so negation confuses it. It calls this review negative:
-
-> This movie was absolutely fantastic, I never hated any moment!
-
-Looking at pairs of words, or using a model that reads whole sentences, would help.
+[`main.ipynb`](main.ipynb) is my first version, a short notebook for learning text classification. It reports 88.7%, but it built its word list before splitting the reviews, and some reviews appear twice. Tested the new way, it gets 88.1%.
 
 ## Run it
 
 ```bash
 git clone https://github.com/Anasarfeen123/Movie_prediction_AI.git
 cd Movie_prediction_AI
-pip install -r requirements.txt notebook
-jupyter notebook main.ipynb
+python3 -m http.server -d site     # then open http://localhost:8000
+npm test
 ```
 
-The dataset is included as `IMDB Dataset.csv`.
+To train it again:
+
+```bash
+pip install -r requirements.txt
+python3 tools/train.py
+```
+
+## Credits
+
+Made by Anas Arfeen. The code is [MIT licensed](LICENSE). The reviews come from the [Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/) (Maas et al., 2011) and belong to their writers, so the licence doesn't cover them. The fonts are under the SIL Open Font License.
