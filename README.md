@@ -1,31 +1,43 @@
-# 🎥 IMDb Movie Review using logistic regression
----
+# Movie Review Sentiment
 
-## 📳 Imported Pandas, matplotlib and scikit-learn
-**Pandas** for importing csv file and mapping the sentiment to 1 and 0. **Scikit-learn** is the main backbone for this logistic regression, accuracy_score and as well as Countvectorizer. **Matplotlib** for creating visualizations to understand our data and model performance.
+Reads a movie review and predicts whether it's positive or negative. It's right about **88.7%** of the time on reviews it hasn't seen.
 
-## 🐼 Pandas Used
-Used pandas to **open csv file** and marking X as the **array of the reviews** given and Y as the 0 or 1 based on if its **positive or negative** respectively.
+I built it to learn the basics of text classification, so it's one short, commented notebook: [`main.ipynb`](main.ipynb).
 
-## ↗ Vectorization Used
-Used sckilearn's module which tries to **implement the vectorisation of the strings** so its easier for the ML to learn. Here by using **stop_words='english'**, I am trying to remove common words to be added to the vectorization.
+## How it works
 
-## 🎯 Training and testing data split
-Using **skitlearn's module**, we splited the data in the ratio 3:7 for 30% of data to be used for testing and others for training. Random set is set to **2** so that the code can be repeatable and still not change (like setting a random seed).
+1. **Load** the IMDb review dataset with pandas.
+2. **Turn words into numbers** by counting how often each word appears, ignoring common English words such as "the".
+3. **Split** the data: 70% to learn from and 30% to test on.
+4. **Train** a logistic regression model, which learns how strongly each word points to a good or bad review.
+5. **Check it** with an accuracy score and a confusion matrix.
 
-## 📈 Logistic Regression
-Using skitlearn's model, we directly used **Logistic regression** model and added **max_iter as 2000** which means how long should try to find **best optimizer**, which iteratively try to find the best coeff. and thus find **min error**. The coeff here is mainly **biases and weights**. 
+The notebook also charts the balance of positive and negative reviews and the 20 most common words.
 
-## 📊 Precting and accuracy
-Using skitlearn's model, we try to **predict using Logistic regression model** and thus try to **accuracy percentage!**
+## Try your own review
 
-## 🍱 Confusion Matrix
-This matrix shows how many prediction are **true positives, false positives, true negatives and false negatives** by the logistic reggression model used. Here labels are made such that **1 is positive and 0 is negative**.
+Run the notebook, then call:
 
-## 📉 Sentiment Distribution 
-**This is for Visualising the count of positives and negative sentiments.**
+```python
+predict_review("This movie was absolutely fantastic, I loved every moment!")
+# Positive 😊
+```
 
-## 🍱 Frequency Distribution 
-**This is for visualising the count of frequent words used using matplotlib.**
+## Where it goes wrong
 
----
+The model counts words without understanding their order, so negation confuses it. It calls this review negative:
+
+> This movie was absolutely fantastic, I never hated any moment!
+
+Looking at pairs of words, or using a model that reads whole sentences, would help.
+
+## Run it
+
+```bash
+git clone https://github.com/Anasarfeen123/Movie_prediction_AI.git
+cd Movie_prediction_AI
+pip install -r requirements.txt notebook
+jupyter notebook main.ipynb
+```
+
+The dataset is included as `IMDB Dataset.csv`.
