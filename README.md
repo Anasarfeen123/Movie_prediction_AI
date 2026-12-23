@@ -1,10 +1,16 @@
+<div align="center">
+
 # Pull Quote
 
 Paste a film review. Pull Quote works out whether it's good or bad, shows the words that decided it, and prints them on a poster.
 
-**Try it: https://anasarfeen123.github.io/Movie_prediction_AI/**
+[![Try it in your browser](https://img.shields.io/badge/Try%20it%20in%20your%20browser-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/Movie_prediction_AI/)
+
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
 
 ![A review of a film on the left, and a yellow poster made from its strongest words on the right](docs/screenshot.png)
+
+</div>
 
 ## What it does
 
